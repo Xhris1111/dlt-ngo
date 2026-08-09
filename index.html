@@ -136,7 +136,7 @@
   .donate-btn.heartbeat svg{ animation:beat 1.8s ease-in-out infinite; }
   @keyframes beat{ 0%,100%{transform:scale(1);} 15%{transform:scale(1.22);} 30%{transform:scale(1);} 45%{transform:scale(1.15);} 60%{transform:scale(1);} }
 
-  .nav-donate-shake{ display:inline-flex; transform-origin:center; animation:navDonateShake 10s ease-in-out infinite; }
+  .nav-donate-shake{ display:inline-flex; transform-origin:center; animation:navDonateShake 5s ease-in-out infinite; }
   @keyframes navDonateShake{
     0%, 18%, 100%{ transform:translate(0,0) rotate(0deg); }
     2.5%{ transform:translate(-3px,0) rotate(-8deg); }
@@ -248,20 +248,45 @@
   .hero-trustbar span{ font-size:.78rem; color:rgba(255,255,255,0.65); text-transform:uppercase; letter-spacing:.06em; }
 
   .hero-visual{ position:relative; }
-  .hero-photo-frame{
-    position:relative; border-radius:26px; overflow:hidden; box-shadow:var(--shadow);
-    border:6px solid rgba(255,255,255,0.08); aspect-ratio:4/3.4;
-  }
-  .hero-photo-frame img{ width:100%; height:100%; object-fit:cover; }
 
-  /* Hero slideshow — cross-fading gallery of real DLT Foundation photos */
-  .hero-slideshow{ position:relative; width:100%; height:100%; }
-  .hero-slideshow .slide{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    opacity:0; transform:scale(1.04); transition:opacity 1.4s var(--ease);
+  /* Hero 3D carousel — six photos on a continuous coverflow-style ring.
+     Each slide runs the same orbit animation, phase-offset by a negative
+     delay, so they're always evenly spaced around the same loop with no
+     reset or jump. Pure transform/opacity — no card fill, border or frame,
+     just the photographs with a soft floating shadow. */
+  .hero-3d-carousel{
+    position:relative; width:100%; aspect-ratio:4/3.75;
+    perspective:1500px; overflow:hidden;
   }
-  .hero-slideshow .slide.active{ opacity:1; z-index:2; animation:kenBurns 7s var(--ease) forwards; }
-  @keyframes kenBurns{ from{ transform:scale(1.04); } to{ transform:scale(1.14); } }
+  .h3c-slide{
+    position:absolute; inset:0; margin:auto; width:64%; height:90%;
+    border-radius:14px; overflow:hidden;
+    box-shadow:0 22px 48px -18px rgba(0,0,0,0.5);
+    animation:heroOrbit 30s ease-in-out infinite;
+    will-change:transform, opacity;
+  }
+  .h3c-slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-3d-carousel:hover .h3c-slide{ animation-play-state:paused; }
+
+  .h3c-slide:nth-child(1){ animation-delay:0s; }
+  .h3c-slide:nth-child(2){ animation-delay:-25s; }
+  .h3c-slide:nth-child(3){ animation-delay:-20s; }
+  .h3c-slide:nth-child(4){ animation-delay:-15s; }
+  .h3c-slide:nth-child(5){ animation-delay:-10s; }
+  .h3c-slide:nth-child(6){ animation-delay:-5s; }
+
+  /* Orbit positions, in visiting order: centre -> right-near -> right-far
+     -> hidden behind -> left-far -> left-near -> back to centre. Each
+     position is held briefly, then eased into the next. */
+  @keyframes heroOrbit{
+    0%,     11.667%{ transform:translate3d(0%,0,0) rotateY(0deg) scale(1); opacity:1; z-index:6; }
+    16.667%,28.333% { transform:translate3d(40%,0,-120px) rotateY(-28deg) scale(.76); opacity:.85; z-index:5; }
+    33.333%,45%     { transform:translate3d(68%,0,-250px) rotateY(-40deg) scale(.54); opacity:.4; z-index:4; }
+    50%,    61.667% { transform:translate3d(0%,0,-390px) rotateY(0deg) scale(.34); opacity:0; z-index:1; }
+    66.667%,78.333% { transform:translate3d(-68%,0,-250px) rotateY(40deg) scale(.54); opacity:.4; z-index:4; }
+    83.333%,95%     { transform:translate3d(-40%,0,-120px) rotateY(28deg) scale(.76); opacity:.85; z-index:5; }
+    100%            { transform:translate3d(0%,0,0) rotateY(0deg) scale(1); opacity:1; z-index:6; }
+  }
 
   .hero-badge{
     position:absolute; left:-18px; bottom:-22px; background:var(--white); color:var(--forest);
@@ -504,6 +529,23 @@
   .partner-cta h3{ font-size:1.5rem; }
   .partner-cta p{ color:var(--ink-soft); max-width:520px; }
 
+  .upcoming-card{
+    background:var(--forest); color:var(--white); border-radius:var(--radius);
+    padding:48px 44px; position:relative; overflow:hidden;
+    max-width:760px; margin:0 auto; text-align:center;
+  }
+  .upcoming-card .ripple-decor{ right:-80px; top:-80px; width:240px; }
+  .upcoming-badge{
+    position:relative; z-index:2; display:inline-flex; align-items:center; gap:8px;
+    background:var(--gold); color:var(--forest); font-weight:700; font-size:.72rem;
+    letter-spacing:.08em; text-transform:uppercase; padding:7px 16px; border-radius:999px; margin-bottom:20px;
+  }
+  .upcoming-badge::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--forest); }
+  .upcoming-card h3{ position:relative; z-index:2; color:var(--white); font-size:1.6rem; margin-bottom:14px; }
+  .upcoming-card p{ position:relative; z-index:2; color:rgba(255,255,255,.82); max-width:560px; margin:0 auto 26px; }
+  .upcoming-card .btn-outline{ position:relative; z-index:2; border-color:rgba(255,255,255,.5); color:var(--white); }
+  .upcoming-card .btn-outline:hover{ background:rgba(255,255,255,.12); }
+
   /* ============================================================
      CONTACT PAGE
      ============================================================ */
@@ -522,7 +564,7 @@
   }
   .contact-icon svg{ width:19px; height:19px; }
   .contact-row strong{ display:block; font-size:.9rem; color:var(--white); margin-bottom:2px; }
-  .contact-row span, .contact-row a{ font-size:.88rem; color:rgba(255,255,255,0.72); }
+  .contact-row span, .contact-row a{ display:block; font-size:.88rem; color:rgba(255,255,255,0.72); }
   .contact-row a:hover{ color:var(--green-light); }
   .social-row{ display:flex; gap:10px; margin-top:26px; position:relative; z-index:2; }
   .social-row a{
@@ -551,6 +593,12 @@
     font-size:.88rem; font-weight:600; margin-top:16px; align-items:center; gap:10px;
   }
   .form-success.show{ display:flex; }
+  .form-error{
+    display:none; background:#FBEAE7; color:var(--red-dark); padding:14px 18px; border-radius:10px;
+    font-size:.88rem; font-weight:600; margin-top:16px; align-items:center; gap:10px;
+  }
+  .form-error.show{ display:flex; }
+  .btn[disabled]{ opacity:.65; cursor:not-allowed; }
 
   .map-wrap{ margin-top:40px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
   .map-wrap iframe{ width:100%; height:400px; border:0; display:block; filter:saturate(0.9); }
@@ -564,13 +612,14 @@
   .footer{ background:var(--forest); color:rgba(255,255,255,0.7); padding-top:64px; position:relative; overflow:hidden; }
   .footer .ripple-decor{ left:-100px; top:-40px; width:320px; opacity:.25; }
   .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:40px; padding-bottom:44px; position:relative; z-index:2; }
+  .footer-grid > *{ min-width:0; }
   .footer-brand .brand{ margin-bottom:16px; }
   .footer-brand .brand-text strong{ color:var(--white); }
   .footer-brand p{ font-size:.9rem; line-height:1.7; max-width:280px; }
   .footer-col h4{ color:var(--white); font-family:'Inter'; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; margin-bottom:18px; }
   .footer-col ul{ display:flex; flex-direction:column; gap:11px; }
-  .footer-col a{ font-size:.9rem; transition:color .25s var(--ease), padding-left .25s var(--ease); }
-  .footer-col a:hover{ color:var(--green-light); padding-left:4px; }
+  .footer-col a{ display:inline-block; font-size:.9rem; word-break:break-word; transition:color .25s var(--ease), transform .25s var(--ease); }
+  .footer-col a:hover{ color:var(--green-light); transform:translateX(4px); }
   .footer-col li{ display:flex; gap:8px; font-size:.9rem; }
 
   .newsletter-form{ display:flex; gap:0; margin-top:10px; border-radius:999px; background:rgba(255,255,255,0.08); padding:5px; }
@@ -586,6 +635,7 @@
   }
   .newsletter-form button:hover{ background:var(--gold); transform:scale(1.03); }
   .newsletter-msg{ font-size:.78rem; color:var(--green-light); margin-top:8px; height:14px; }
+  .newsletter-msg.error{ color:#ff9d8f; }
 
   .footer-bottom{
     border-top:1px solid rgba(255,255,255,0.1); padding:22px 0; display:flex; align-items:center;
@@ -624,12 +674,13 @@
       backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
       border:1px solid rgba(255,255,255,0.16); border-radius:20px;
       box-shadow:0 24px 54px -14px rgba(0,0,0,0.5);
-      flex-direction:column; align-items:stretch; padding:14px; gap:4px;
+      flex-direction:column; align-items:stretch; padding:14px; gap:10px;
       opacity:0; transform:translateY(-18px) scale(0.94); pointer-events:none;
       transition:opacity .35s var(--ease), transform .4s var(--ease);
     }
     .nav-links.open{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
     .nav-links li{ opacity:0; transform:translateY(-10px); transition:opacity .4s var(--ease), transform .4s var(--ease); }
+    .nav-links li:not(:last-child){ border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:10px; }
     .nav-links.open li{ opacity:1; transform:translateY(0); }
     .nav-links.open li:nth-child(1){ transition-delay:.1s; }
     .nav-links.open li:nth-child(2){ transition-delay:.17s; }
@@ -727,14 +778,13 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-photo-frame">
-            <div class="hero-slideshow" id="heroSlideshow">
-              <img class="slide active" src="images/hero-4.jpg" alt="DLT Foundation quiz competition with students in a hall">
-              <img class="slide" src="images/hero-2.jpg" alt="DLT Foundation laptop donation to rural school students">
-              <img class="slide" src="images/hero-3.jpg" alt="DLT Foundation orphanage outreach with children in matching outfits">
-              <img class="slide" src="images/hero-5.jpg" alt="DLT Foundation school outreach group photo">
-              <img class="slide" src="images/hero-1.jpg" alt="DLT Foundation football tournament with young players and volunteers">
-            </div>
+          <div class="hero-3d-carousel" id="hero3DCarousel">
+            <div class="h3c-slide"><img src="images/hero-3.jpg" alt="DLT Foundation orphanage outreach with children in matching outfits"></div>
+            <div class="h3c-slide"><img src="images/hero-4.jpg" alt="Isiala Mbano Secondary School quiz competition with students in a hall"></div>
+            <div class="h3c-slide"><img src="images/hero-2.jpg" alt="Quiz Competition Emerging Winners receiving prizes"></div>
+            <div class="h3c-slide"><img src="images/agriculture-farmer.jpg" alt="Smallholder farmers hand-tilling a field for the DLT Agricultural Empowerment Program"></div>
+            <div class="h3c-slide"><img src="images/hero-1.jpg" alt="DLT Football Tournament with young players and volunteers"></div>
+            <div class="h3c-slide"><img src="images/hero-5.jpg" alt="DLT Intra-School Quiz Competition group photo"></div>
           </div>
         </div>
       </div>
@@ -787,7 +837,7 @@
         <div class="story-body">
           <div class="eyebrow">Who We Are</div>
           <h2>A foundation built on one simple belief — every life deserves a chance to flourish</h2>
-          <p>Since our registration on 30th June 2020 (CAC/IT/NO 147769), David Life Touching Foundation has worked at the intersection of healthcare, education and welfare — reaching widows, students, orphans and young athletes across Imo State with practical, lasting support.</p>
+          <p>Since our registration on 30th June 2020 (CAC/IT/NO 147769), David Life Touching Foundation has worked at the intersection of healthcare, education, welfare and agriculture — reaching widows, students, orphans, young athletes and smallholder farmers across Imo State with practical, lasting support.</p>
           <p>We don't just run programs; we build relationships with the communities we serve, returning again and again until the change we make is one that lasts.</p>
           <ul class="story-list">
             <li>
@@ -801,6 +851,10 @@
             <li>
               <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div>
               <div><strong>Community Welfare</strong><span>Direct outreach to widows, orphans and vulnerable families</span></div>
+            </li>
+            <li>
+              <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div>
+              <div><strong>Agricultural Empowerment</strong><span>Capital, information and infrastructure for smallholder farmers</span></div>
             </li>
           </ul>
           <div style="margin-top:32px;">
@@ -817,9 +871,21 @@
       <div class="section-head center">
         <div class="eyebrow" style="justify-content:center;">Our Programs</div>
         <h2>Impact programs changing lives on the ground</h2>
-        <p>Five active initiatives carrying our mission directly into the communities that need it most.</p>
+        <p>Six active initiatives carrying our mission directly into the communities that need it most.</p>
       </div>
       <div class="program-grid">
+
+        <div class="program-card">
+          <div class="program-photo">
+            <img src="images/agriculture-farmer.jpg" alt="Smallholder farmers hand-tilling a field with traditional hoes" loading="lazy">
+            <span class="program-tag">Agriculture</span>
+          </div>
+          <div class="program-body">
+            <h3>Agricultural Empowerment Program</h3>
+            <p>Tackling food and income insecurity, poverty and hunger by reaching smallholder and marginalised farmers who lack access to capital, information and infrastructure — while pushing for the policy change that closes the advocacy gap.</p>
+            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
 
         <div class="program-card">
           <div class="program-photo">
@@ -828,7 +894,7 @@
           </div>
           <div class="program-body">
             <h3>Save A Child Orphanage Outreach</h3>
-            <p>Regular visits bringing food, supplies, mentorship and warmth to children's homes across Mbano — because every child deserves to feel seen.</p>
+            <p>Regular visits bringing food, supplies, mentorship and warmth to children's homes across Imo State — because every child deserves to feel seen.</p>
             <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
@@ -881,10 +947,10 @@
           </div>
         </div>
 
-        <div class="program-card" style="background:linear-gradient(150deg,var(--green),var(--forest)); color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; padding:30px;">
+        <div class="program-card" style="grid-column:1/-1; background:linear-gradient(150deg,var(--green),var(--forest)); color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; padding:30px;">
           <div>
             <h3 style="color:#fff; margin-bottom:10px;">Want to fund the next outreach?</h3>
-            <p style="color:rgba(255,255,255,.78); margin-bottom:18px;">Every donation directly funds one of these five programs.</p>
+            <p style="color:rgba(255,255,255,.78); margin-bottom:18px;">Every donation directly funds one of these six programs.</p>
             <a href="#contact" data-nav="contact" class="btn btn-outline">Get Involved</a>
           </div>
         </div>
@@ -967,7 +1033,7 @@
       <div class="breadcrumb">Home <span>/</span> About</div>
       <div class="eyebrow">About The Foundation</div>
       <h1>Rooted in Owerri. Reaching every corner of Imo State.</h1>
-      <p>David Life Touching Foundation is a registered non-profit dedicated to improving the wellbeing of society by positively impacting lives through healthcare, education and welfare initiatives.</p>
+      <p>David Life Touching Foundation is a registered non-profit dedicated to improving the wellbeing of society by positively impacting lives through healthcare, education, welfare and agricultural initiatives.</p>
     </div>
   </div>
 
@@ -989,8 +1055,8 @@
         <div class="story-body">
           <div class="eyebrow">Our Story</div>
           <h2>A mission-driven organisation dedicated to lasting social change</h2>
-          <p>David Life Touching Foundation focuses on providing accessible healthcare, enhancing educational opportunities and supporting the welfare of vulnerable communities. Through outreach programs, partnerships and sustainable initiatives, we aim to create lasting social change and empower individuals for a better future.</p>
-          <p>What began as a personal conviction to give back has grown into a structured foundation with five active programs, dozens of partner schools and hundreds of families reached — all guided by one founder's belief that every life touched sends ripples far beyond what we can see.</p>
+          <p>David Life Touching Foundation focuses on providing accessible healthcare, enhancing educational opportunities, supporting the welfare of vulnerable communities and empowering smallholder farmers through agricultural initiatives. Through outreach programs, partnerships and sustainable initiatives, we aim to create lasting social change and empower individuals for a better future.</p>
+          <p>What began as a personal conviction to give back has grown into a structured foundation with six active programs, dozens of partner schools and hundreds of families reached — all guided by one founder's belief that every life touched sends ripples far beyond what we can see.</p>
         </div>
       </div>
     </div>
@@ -1009,7 +1075,7 @@
           <div class="mv-photo"><img src="images/mission-astronaut-moon.png" alt="An astronaut walking toward the lunar module, symbolising DLT Foundation's sense of mission and purpose" loading="lazy"></div>
           <div class="mv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 7v6c0 5 3.8 8.7 9 9 5.2-.3 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3>Our Mission</h3>
-          <p>To improve the wellbeing of society by positively impacting lives — providing accessible healthcare, enhancing educational opportunities, and supporting the welfare of vulnerable communities through sustainable, community-led initiatives.</p>
+          <p>To improve the wellbeing of society by positively impacting lives — providing accessible healthcare, enhancing educational opportunities, supporting the welfare of vulnerable communities, and empowering smallholder farmers through sustainable, community-led initiatives.</p>
         </div>
       </div>
     </div>
@@ -1186,6 +1252,25 @@
 
   <section class="section">
     <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow" style="justify-content:center;">Upcoming Projects</div>
+        <h2>Coming soon — 2027</h2>
+        <p>A new initiative in the works, and we're looking for partners to help bring it to life.</p>
+      </div>
+      <div class="upcoming-card">
+        <div class="ripple-decor" aria-hidden="true">
+          <svg width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="120" r="110" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="120" cy="120" r="70" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>
+        </div>
+        <span class="upcoming-badge">Coming Soon · 2027</span>
+        <h3>Agricultural Empowerment Program launch</h3>
+        <p>Our next major initiative takes the fight against food and income insecurity directly to smallholder and marginalised farmers, pairing them with the capital, information and infrastructure they've long been denied. We're inviting partners — funders, agricultural experts and institutions — to help shape and launch this program in 2027.</p>
+        <a href="#contact" data-nav="contact" class="btn btn-outline">Partner With Us on This Launch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
       <div class="partner-cta">
         <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
         <h3>Let's build a partnership that fits your goals</h3>
@@ -1231,11 +1316,11 @@
           </div>
           <div class="contact-row">
             <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg></div>
-            <div><strong>Phone</strong><a href="tel:+2349026740493">0902 674 0493</a></div>
+            <div><strong>Phone</strong><a href="tel:+2349134625399">+234 913 462 5399</a><a href="tel:+2347016601107">+234 701 660 1107</a></div>
           </div>
           <div class="contact-row">
             <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div>
-            <div><strong>Email</strong><a href="mailto:chrisokolie007@gmail.com">chrisokolie007@gmail.com</a></div>
+            <div><strong>Email</strong><a href="mailto:davidlifetouchingfoundation@gmail.com">davidlifetouchingfoundation@gmail.com</a></div>
           </div>
           <div class="contact-row">
             <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
@@ -1252,7 +1337,7 @@
         <div class="contact-form-card">
           <h3>Send Us a Message</h3>
           <p style="color:var(--ink-soft); font-size:.9rem; margin-bottom:22px;">Fill in the form and our team will respond within 2 business days.</p>
-          <form id="contactForm">
+          <form id="contactForm" action="https://formspree.io/f/xjybgjge" method="POST">
             <div class="form-row">
               <div class="field">
                 <label for="fullName">Full Name</label>
@@ -1260,7 +1345,7 @@
               </div>
               <div class="field">
                 <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="080X XXX XXXX">
+                <input type="tel" id="phone" name="phone" placeholder="+234 X XXX XXXX">
               </div>
             </div>
             <div class="field">
@@ -1284,6 +1369,10 @@
             <div class="form-success" id="formSuccess">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
               Thank you! Your message has been received.
+            </div>
+            <div class="form-error" id="formError">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              Something went wrong sending your message. Please try again or email us directly.
             </div>
             <p class="form-note">By submitting, you agree to be contacted by David Life Touching Foundation regarding your enquiry.</p>
           </form>
@@ -1324,7 +1413,7 @@
             <span>Foundation</span>
           </div>
         </div>
-        <p>A mission-driven non-profit improving the wellbeing of society through healthcare, education and community welfare across Imo State, Nigeria.</p>
+        <p>An organisation cursed with the mission to improve the wellbeing of society through healthcare, education and community welfare across Imo State, Nigeria.</p>
       </div>
 
       <div class="footer-col">
@@ -1341,16 +1430,20 @@
         <h4>Contact</h4>
         <ul>
           <li>No. 72 Christ Church Road,<br>Owerri, Imo State</li>
-          <li><a href="tel:+2349026740493">0902 674 0493</a></li>
-          <li><a href="mailto:chrisokolie007@gmail.com">chrisokolie007@gmail.com</a></li>
+          <li><a href="tel:+2349134625399">+234 913 462 5399</a></li>
+          <li><a href="tel:+2347016601107">+234 701 660 1107</a></li>
+          <li><a href="mailto:davidlifetouchingfoundation@gmail.com">davidlifetouchingfoundation@gmail.com</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Stay Updated</h4>
         <p style="font-size:.88rem; margin-bottom:4px;">Get news on our outreach programs straight to your inbox.</p>
-        <form class="newsletter-form" id="newsletterForm">
-          <input type="email" placeholder="Your email address" required aria-label="Email for newsletter">
+        <form 
+        action="https://formspree.io/f/xjybgjge" method="POST"
+        class="newsletter-form" id="newsletterForm">
+          <input type="hidden" name="_subject" value="New newsletter signup - DLT NGO website">
+          <input type="email" name="email" placeholder="Your email address" required aria-label="Email for newsletter">
           <button type="submit">Join</button>
         </form>
         <div class="newsletter-msg" id="newsletterMsg"></div>
@@ -1358,8 +1451,8 @@
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> David Life Touching Foundation · CAC/IT/NO 147769. All rights reserved.</span>
-      <span>Built with heart in Owerri, Nigeria.</span>
+      <span>&copy; <span id="year"></span> David Life Touching Foundation. All rights reserved.</span>
+      <span>Powered by TopTech.</span>
     </div>
   </div>
 </footer>
@@ -1517,28 +1610,6 @@
   initStatObserver();
 
   /* ============================================================
-     HERO SLIDESHOW — cross-fades through real DLT Foundation photos
-     ============================================================ */
-  (function initHeroSlideshow(){
-    var slideshow = document.getElementById('heroSlideshow');
-    if (!slideshow) return;
-    var slides = slideshow.querySelectorAll('.slide');
-    var current = 0;
-
-    function goTo(index){
-      slides[current].classList.remove('active');
-      current = index;
-      slides[current].classList.add('active');
-    }
-
-    if (slides.length > 1){
-      window.setInterval(function(){
-        goTo((current + 1) % slides.length);
-      }, 4200);
-    }
-  })();
-
-  /* ============================================================
      BENEFICIARY STORY REVEAL
      ============================================================ */
   (function initTestimonialReveal(){
@@ -1585,30 +1656,85 @@
   })();
 
   /* ============================================================
-     CONTACT FORM (front-end only — no backend wired up)
+     CONTACT FORM — submits to Formspree via fetch so the visitor
+     stays on the page and sees a real success/error state instead
+     of being navigated away to Formspree's raw response.
      ============================================================ */
   var contactForm = document.getElementById('contactForm');
   var formSuccess = document.getElementById('formSuccess');
+  var formError = document.getElementById('formError');
   if (contactForm){
     contactForm.addEventListener('submit', function(e){
       e.preventDefault();
-      formSuccess.classList.add('show');
-      contactForm.reset();
-      window.setTimeout(function(){ formSuccess.classList.remove('show'); }, 6000);
+      var submitBtn = contactForm.querySelector('button[type="submit"]');
+      var originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      formSuccess.classList.remove('show');
+      formError.classList.remove('show');
+
+      fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response){
+        if (response.ok){
+          formSuccess.classList.add('show');
+          contactForm.reset();
+          setTimeout(function(){ formSuccess.classList.remove('show'); }, 6000);
+        } else {
+          return response.json().catch(function(){ return null; }).then(function(data){
+            console.error('Formspree submission failed:', response.status, data);
+            formError.classList.add('show');
+          });
+        }
+      }).catch(function(err){
+        console.error('Formspree submission error:', err);
+        formError.classList.add('show');
+      }).finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      });
     });
   }
 
   /* ============================================================
-     NEWSLETTER FORM (front-end only)
+     NEWSLETTER FORM — submits to Formspree via fetch
      ============================================================ */
   var newsletterForm = document.getElementById('newsletterForm');
   var newsletterMsg = document.getElementById('newsletterMsg');
   if (newsletterForm){
     newsletterForm.addEventListener('submit', function(e){
       e.preventDefault();
-      newsletterMsg.textContent = "Thanks for subscribing!";
-      newsletterForm.reset();
-      window.setTimeout(function(){ newsletterMsg.textContent = ''; }, 5000);
+      var submitBtn = newsletterForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      newsletterMsg.classList.remove('error');
+      newsletterMsg.textContent = '';
+
+      fetch(newsletterForm.action, {
+        method: 'POST',
+        body: new FormData(newsletterForm),
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response){
+        if (response.ok){
+          newsletterMsg.classList.remove('error');
+          newsletterMsg.textContent = 'Thanks for subscribing!';
+          newsletterForm.reset();
+        } else {
+          return response.json().catch(function(){ return null; }).then(function(data){
+            console.error('Newsletter submission failed:', response.status, data);
+            newsletterMsg.classList.add('error');
+            newsletterMsg.textContent = 'Something went wrong. Please try again.';
+          });
+        }
+      }).catch(function(err){
+        console.error('Newsletter submission error:', err);
+        newsletterMsg.classList.add('error');
+        newsletterMsg.textContent = 'Something went wrong. Please try again.';
+      }).finally(function(){
+        submitBtn.disabled = false;
+        window.setTimeout(function(){ newsletterMsg.textContent = ''; newsletterMsg.classList.remove('error'); }, 5000);
+      });
     });
   }
 
