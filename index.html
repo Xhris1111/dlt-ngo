@@ -607,6 +607,93 @@
   .map-caption span{ color:var(--ink-soft); font-size:.85rem; }
 
   /* ============================================================
+     DONATION MODAL
+     ============================================================ */
+  .donate-modal-overlay{
+    position:fixed; inset:0; z-index:2000; display:flex; align-items:flex-start; justify-content:center;
+    padding:40px 16px; overflow-y:auto;
+    background:rgba(11,61,46,0.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+  }
+  .donate-modal-overlay.open{ opacity:1; pointer-events:auto; }
+  body.donate-modal-lock{ overflow:hidden; }
+
+  .donate-modal{
+    background:var(--white); border-radius:22px; box-shadow:var(--shadow);
+    width:100%; max-width:560px; position:relative; overflow:hidden;
+    transform:translateY(24px) scale(0.98); opacity:0;
+    transition:transform .35s var(--ease), opacity .35s var(--ease);
+  }
+  .donate-modal-overlay.open .donate-modal{ transform:translateY(0) scale(1); opacity:1; }
+
+  .donate-modal-close{
+    position:absolute; top:16px; right:16px; z-index:3; width:36px; height:36px; border-radius:50%;
+    background:rgba(11,61,46,0.06); color:var(--forest); display:flex; align-items:center; justify-content:center;
+    transition:background .25s var(--ease), transform .25s var(--ease);
+  }
+  .donate-modal-close:hover{ background:var(--mint); transform:rotate(90deg); }
+  .donate-modal-close svg{ width:18px; height:18px; }
+
+  .donate-modal-head{
+    background:linear-gradient(150deg, var(--forest), var(--forest-2));
+    color:var(--white); padding:34px 34px 26px; position:relative; overflow:hidden; text-align:center;
+  }
+  .donate-modal-head .ripple-decor{ right:-70px; top:-70px; width:220px; }
+  .donate-modal-head .eyebrow{ color:var(--green-light); justify-content:center; position:relative; z-index:2; }
+  .donate-modal-head h2{ color:var(--white); font-size:1.6rem; margin-bottom:8px; position:relative; z-index:2; }
+  .donate-modal-head p{ color:rgba(255,255,255,0.78); font-size:.94rem; max-width:400px; margin:0 auto; position:relative; z-index:2; }
+
+  .donate-form{ padding:28px 34px 32px; max-height:70vh; overflow-y:auto; }
+  .donate-form .field{ margin-bottom:16px; }
+  .field-optional{ font-weight:500; color:var(--ink-soft); text-transform:none; letter-spacing:0; }
+  .field-error{
+    display:block; font-size:.78rem; color:var(--red-dark); margin-top:6px; font-weight:600; min-height:0;
+  }
+  .field.has-error input, .field.has-error select{ border-color:var(--red); box-shadow:0 0 0 4px rgba(200,72,58,0.12); }
+
+  .donate-quick-amounts{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+  .donate-quick-amount{
+    border:1.5px solid #E2E8E4; border-radius:10px; padding:10px 6px; text-align:center;
+    font-size:.84rem; font-weight:700; color:var(--forest); background:var(--paper);
+    transition:border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+  }
+  .donate-quick-amount:hover{ border-color:var(--green-light); transform:translateY(-2px); }
+  .donate-quick-amount.active{ background:var(--green); border-color:var(--green); color:var(--white); }
+
+  .donate-amount-wrap{ position:relative; }
+  .donate-amount-symbol{
+    position:absolute; left:15px; top:50%; transform:translateY(-50%);
+    font-weight:700; color:var(--forest); pointer-events:none;
+  }
+  .donate-amount-wrap input{ padding-left:32px !important; font-weight:700; font-size:1.05rem !important; }
+
+  .donate-summary{
+    background:var(--mint); border-radius:14px; padding:18px 20px; margin:22px 0 20px;
+  }
+  .donate-summary-title{
+    display:block; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--green); margin-bottom:10px;
+  }
+  .donate-summary-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:5px 0; }
+  .donate-summary-row span{ font-size:.86rem; color:var(--ink-soft); }
+  .donate-summary-row strong{ font-family:'Fraunces'; color:var(--forest); font-size:1rem; text-align:right; }
+
+  .donate-trust{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    font-size:.8rem; color:var(--ink-soft); margin-top:14px; text-align:center;
+  }
+  .donate-trust svg{ width:14px; height:14px; flex-shrink:0; color:var(--green); }
+
+  @media (max-width:640px){
+    .donate-modal-overlay{ padding:0; align-items:flex-end; }
+    .donate-modal{ max-width:100%; border-radius:20px 20px 0 0; max-height:94vh; display:flex; flex-direction:column; }
+    .donate-modal-overlay.open .donate-modal{ transform:translateY(0); }
+    .donate-modal-head{ padding:28px 24px 22px; }
+    .donate-form{ padding:22px 22px 26px; max-height:none; flex:1; overflow-y:auto; }
+    .donate-quick-amounts{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  /* ============================================================
      FOOTER
      ============================================================ */
   .footer{ background:var(--forest); color:rgba(255,255,255,0.7); padding-top:64px; position:relative; overflow:hidden; }
@@ -740,7 +827,7 @@
 
     <div class="nav-right">
       <span class="nav-donate-shake">
-        <a href="#contact" data-nav="contact" class="donate-btn heartbeat">
+        <a href="#donate" class="donate-btn heartbeat js-open-donate">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
           <span>Donate</span>
         </a>
@@ -770,7 +857,7 @@
           <h1>Every life we touch <em>ripples</em> into a better future</h1>
           <p class="lead">David Life Touching Foundation is a mission-driven organisation improving the wellbeing of society — through accessible healthcare, educational opportunity and welfare support for vulnerable communities across Imo State and beyond.</p>
           <div class="hero-actions">
-            <a href="#contact" data-nav="contact" class="btn btn-donate-lg">
+            <a href="#donate" class="btn btn-donate-lg js-open-donate">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
               Donate Now
             </a>
@@ -1008,7 +1095,7 @@
           <p>Whether it's $1 or a full scholarship — your support keeps five active programs running in Imo State communities.</p>
         </div>
         <div class="cta-banner-actions">
-<a href="#contact" data-nav="contact" class="btn btn-donate-lg">
+<a href="#donate" class="btn btn-donate-lg js-open-donate">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
             Donate Now
           </a>
@@ -1154,7 +1241,7 @@
           <p>Explore how partnerships fund every program we run — or reach out directly.</p>
         </div>
         <div class="cta-banner-actions">
-          <a href="#contact" data-nav="contact" class="btn btn-donate-lg">
+          <a href="#donate" class="btn btn-donate-lg js-open-donate">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
             Donate Now
           </a>
@@ -1457,6 +1544,119 @@
   </div>
 </footer>
 
+<!-- ============================================================
+     DONATION MODAL
+     ============================================================ -->
+<div class="donate-modal-overlay" id="donateModalOverlay" aria-hidden="true">
+  <div class="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle" id="donateModal">
+    <button type="button" class="donate-modal-close" id="donateModalClose" aria-label="Close donation form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <div class="donate-modal-head">
+      <div class="ripple-decor" aria-hidden="true">
+        <svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/><circle cx="110" cy="110" r="60" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg>
+      </div>
+      <div class="eyebrow">Make a Difference</div>
+      <h2 id="donateModalTitle">Give a gift that ripples onward</h2>
+      <p>Your generosity helps David Life Touching Foundation touch more lives.</p>
+    </div>
+
+    <form class="donate-form" id="donateForm" novalidate>
+      <div class="field" id="field-donateName">
+        <label for="donateName">Full Name</label>
+        <input type="text" id="donateName" name="name" autocomplete="name" placeholder="Your full name">
+        <span class="field-error" id="err-donateName" role="alert"></span>
+      </div>
+
+      <div class="field" id="field-donateEmail">
+        <label for="donateEmail">Email Address</label>
+        <input type="email" id="donateEmail" name="email" autocomplete="email" placeholder="you@example.com">
+        <span class="field-error" id="err-donateEmail" role="alert"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="field" id="field-donateCountry">
+          <label for="donateCountry">Country</label>
+          <select id="donateCountry" name="country">
+            <option value="" selected disabled>Select your country</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="Ghana">Ghana</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="field-error" id="err-donateCountry" role="alert"></span>
+        </div>
+        <div class="field" id="field-donateCurrency">
+          <label for="donateCurrency">Currency</label>
+          <select id="donateCurrency" name="currency">
+            <option value="NGN">NGN — Nigerian Naira (₦)</option>
+            <option value="USD">USD — US Dollar ($)</option>
+            <option value="GBP">GBP — British Pound (£)</option>
+            <option value="EUR">EUR — Euro (€)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="quickAmountLabel">Quick Amount</label>
+        <div class="donate-quick-amounts" id="donateQuickAmounts" role="group" aria-labelledby="quickAmountLabel"></div>
+      </div>
+
+      <div class="field" id="field-donateAmount">
+        <label for="donateAmount">Or enter your own amount</label>
+        <div class="donate-amount-wrap">
+          <span class="donate-amount-symbol" id="donateAmountSymbol" aria-hidden="true">₦</span>
+          <input type="text" inputmode="decimal" id="donateAmount" name="amount" placeholder="0.00">
+        </div>
+        <span class="field-error" id="err-donateAmount" role="alert"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="donatePhone">Phone Number <span class="field-optional">(optional)</span></label>
+          <input type="tel" id="donatePhone" name="phone" autocomplete="tel" placeholder="+234 X XXX XXXX">
+        </div>
+        <div class="field">
+          <label for="donatePurpose">Donation Purpose</label>
+          <select id="donatePurpose" name="purpose">
+            <option value="General Donation" selected>General Donation</option>
+            <option value="Education & Scholarships">Education &amp; Scholarships</option>
+            <option value="Healthcare Outreach">Healthcare Outreach</option>
+            <option value="Welfare Support">Welfare Support</option>
+            <option value="Sports Development">Sports Development</option>
+            <option value="Agricultural Empowerment">Agricultural Empowerment</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="donate-summary" aria-live="polite">
+        <span class="donate-summary-title">Your Donation</span>
+        <div class="donate-summary-row"><span>Amount</span><strong id="summaryAmount">—</strong></div>
+        <div class="donate-summary-row"><span>Purpose</span><strong id="summaryPurpose">General Donation</strong></div>
+        <div class="donate-summary-row"><span>Country</span><strong id="summaryCountry">—</strong></div>
+      </div>
+
+      <div class="form-error" id="donateFormError" role="alert"></div>
+
+      <button type="submit" class="btn btn-donate-lg" id="donateSubmitBtn" style="width:100%; justify-content:center;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
+        <span id="donateSubmitLabel">Donate Now</span>
+      </button>
+      <p class="donate-trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Your payment is securely processed through Flutterwave.
+      </p>
+    </form>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1737,6 +1937,296 @@
       });
     });
   }
+
+  /* ============================================================
+     DONATION MODAL
+     ============================================================ */
+  (function initDonateModal(){
+    var overlay = document.getElementById('donateModalOverlay');
+    var modal = document.getElementById('donateModal');
+    var closeBtn = document.getElementById('donateModalClose');
+    var openTriggers = document.querySelectorAll('.js-open-donate');
+    var form = document.getElementById('donateForm');
+    if (!overlay || !form) return;
+
+    var nameInput = document.getElementById('donateName');
+    var emailInput = document.getElementById('donateEmail');
+    var countrySelect = document.getElementById('donateCountry');
+    var currencySelect = document.getElementById('donateCurrency');
+    var amountInput = document.getElementById('donateAmount');
+    var amountSymbol = document.getElementById('donateAmountSymbol');
+    var quickAmountsWrap = document.getElementById('donateQuickAmounts');
+    var purposeSelect = document.getElementById('donatePurpose');
+    var phoneInput = document.getElementById('donatePhone');
+    var summaryAmount = document.getElementById('summaryAmount');
+    var summaryPurpose = document.getElementById('summaryPurpose');
+    var summaryCountry = document.getElementById('summaryCountry');
+    var formError = document.getElementById('donateFormError');
+    var submitBtn = document.getElementById('donateSubmitBtn');
+    var submitLabel = document.getElementById('donateSubmitLabel');
+
+    var PAYMENT_ENDPOINT = 'https://api.davidlifetouchingfoundation.com/api/payments/create';
+
+    /* Currency registry — add a new currency by adding one entry here.
+       symbol drives the amount-field prefix; quick[] drives the preset buttons. */
+    var CURRENCIES = {
+      NGN: { symbol: '₦', quick: [1000, 5000, 10000, 50000] },
+      USD: { symbol: '$', quick: [10, 25, 50, 100] },
+      GBP: { symbol: '£', quick: [10, 25, 50, 100] },
+      EUR: { symbol: '€', quick: [10, 25, 50, 100] }
+    };
+
+    // Countries with an unambiguous default currency. Anything not listed
+    // here leaves the donor's current currency choice untouched.
+    var COUNTRY_CURRENCY = {
+      'Nigeria': 'NGN',
+      'United States': 'USD',
+      'United Kingdom': 'GBP',
+      'Germany': 'EUR',
+      'France': 'EUR'
+    };
+
+    var lastFocusedEl = null;
+    var isSubmitting = false;
+
+    function currentCurrency(){
+      return CURRENCIES[currencySelect.value] ? currencySelect.value : 'NGN';
+    }
+
+    function formatNumber(n){
+      return n.toLocaleString('en-US');
+    }
+
+    function parseAmount(raw){
+      var cleaned = String(raw || '').replace(/,/g, '').trim();
+      if (cleaned === '') return NaN;
+      return Number(cleaned);
+    }
+
+    function renderQuickAmounts(){
+      var cur = CURRENCIES[currentCurrency()];
+      quickAmountsWrap.innerHTML = '';
+      cur.quick.forEach(function(amount){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'donate-quick-amount';
+        btn.textContent = cur.symbol + formatNumber(amount);
+        btn.setAttribute('data-amount', String(amount));
+        btn.addEventListener('click', function(){
+          amountInput.value = formatNumber(amount);
+          highlightActiveQuickAmount();
+          updateSummary();
+        });
+        quickAmountsWrap.appendChild(btn);
+      });
+      highlightActiveQuickAmount();
+    }
+
+    function highlightActiveQuickAmount(){
+      var current = parseAmount(amountInput.value);
+      var buttons = quickAmountsWrap.querySelectorAll('.donate-quick-amount');
+      buttons.forEach(function(btn){
+        var btnAmount = Number(btn.getAttribute('data-amount'));
+        btn.classList.toggle('active', !isNaN(current) && current === btnAmount);
+      });
+    }
+
+    function updateAmountSymbol(){
+      amountSymbol.textContent = CURRENCIES[currentCurrency()].symbol;
+    }
+
+    function updateSummary(){
+      var amount = parseAmount(amountInput.value);
+      var symbol = CURRENCIES[currentCurrency()].symbol;
+      summaryAmount.textContent = (!isNaN(amount) && amount > 0) ? symbol + formatNumber(amount) : '—';
+      summaryPurpose.textContent = purposeSelect.value || 'General Donation';
+      summaryCountry.textContent = countrySelect.value || '—';
+    }
+
+    // Format the amount field with thousands separators as the donor types,
+    // while keeping the caret behaviour predictable (re-append at end).
+    amountInput.addEventListener('input', function(){
+      var digitsOnly = amountInput.value.replace(/[^\d.]/g, '');
+      var parts = digitsOnly.split('.');
+      var whole = parts[0].replace(/^0+(?=\d)/, '');
+      var formatted = whole === '' ? '' : Number(whole).toLocaleString('en-US');
+      if (parts.length > 1){
+        formatted += '.' + parts[1].slice(0, 2);
+      }
+      amountInput.value = formatted;
+      highlightActiveQuickAmount();
+      updateSummary();
+    });
+
+    countrySelect.addEventListener('change', function(){
+      var suggested = COUNTRY_CURRENCY[countrySelect.value];
+      if (suggested && CURRENCIES[suggested]){
+        currencySelect.value = suggested;
+        updateAmountSymbol();
+        renderQuickAmounts();
+      }
+      clearFieldError('donateCountry');
+      updateSummary();
+    });
+
+    currencySelect.addEventListener('change', function(){
+      updateAmountSymbol();
+      renderQuickAmounts();
+      updateSummary();
+    });
+
+    purposeSelect.addEventListener('change', updateSummary);
+
+    /* ------------------------------------------------------------
+       Open / close
+       ------------------------------------------------------------ */
+    function openDonateModal(trigger){
+      lastFocusedEl = trigger || document.activeElement;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('donate-modal-lock');
+      updateAmountSymbol();
+      renderQuickAmounts();
+      updateSummary();
+      window.setTimeout(function(){ nameInput.focus(); }, 50);
+    }
+
+    function closeDonateModal(){
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('donate-modal-lock');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    }
+
+    openTriggers.forEach(function(trigger){
+      trigger.addEventListener('click', function(e){
+        e.preventDefault();
+        openDonateModal(trigger);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeDonateModal);
+    overlay.addEventListener('click', function(e){
+      if (e.target === overlay) closeDonateModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeDonateModal();
+    });
+
+    /* ------------------------------------------------------------
+       Validation
+       ------------------------------------------------------------ */
+    function setFieldError(fieldId, message){
+      var wrap = document.getElementById('field-' + fieldId);
+      var errEl = document.getElementById('err-' + fieldId);
+      if (wrap) wrap.classList.add('has-error');
+      if (errEl) errEl.textContent = message;
+    }
+
+    function clearFieldError(fieldId){
+      var wrap = document.getElementById('field-' + fieldId);
+      var errEl = document.getElementById('err-' + fieldId);
+      if (wrap) wrap.classList.remove('has-error');
+      if (errEl) errEl.textContent = '';
+    }
+
+    function clearAllErrors(){
+      ['donateName', 'donateEmail', 'donateCountry', 'donateAmount'].forEach(clearFieldError);
+      formError.classList.remove('show');
+      formError.textContent = '';
+    }
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function validateForm(){
+      clearAllErrors();
+      var valid = true;
+      var firstInvalid = null;
+
+      if (!nameInput.value.trim()){
+        setFieldError('donateName', 'Please enter your full name.');
+        firstInvalid = firstInvalid || nameInput;
+        valid = false;
+      }
+      if (!EMAIL_RE.test(emailInput.value.trim())){
+        setFieldError('donateEmail', 'Please enter a valid email address.');
+        firstInvalid = firstInvalid || emailInput;
+        valid = false;
+      }
+      if (!countrySelect.value){
+        setFieldError('donateCountry', 'Please select your country.');
+        firstInvalid = firstInvalid || countrySelect;
+        valid = false;
+      }
+      var amount = parseAmount(amountInput.value);
+      if (isNaN(amount) || amount <= 0){
+        setFieldError('donateAmount', 'Please enter a valid donation amount.');
+        firstInvalid = firstInvalid || amountInput;
+        valid = false;
+      }
+
+      if (!valid && firstInvalid) firstInvalid.focus();
+      return valid ? amount : null;
+    }
+
+    /* ------------------------------------------------------------
+       Submission
+       ------------------------------------------------------------ */
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      var amount = validateForm();
+      if (amount === null) return;
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      var originalLabel = submitLabel.textContent;
+      submitLabel.textContent = 'Preparing secure payment…';
+      formError.classList.remove('show');
+      formError.textContent = '';
+
+      var payload = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        country: countrySelect.value,
+        currency: currentCurrency(),
+        amount: amount,
+        purpose: purposeSelect.value || 'General Donation'
+      };
+
+      function showSubmitError(message){
+        formError.textContent = message;
+        formError.classList.add('show');
+        submitBtn.disabled = false;
+        submitLabel.textContent = originalLabel;
+        isSubmitting = false;
+      }
+
+      fetch(PAYMENT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(response){
+        return response.json().catch(function(){ return null; }).then(function(data){
+          if (response.ok && data && data.success && data.checkout_url){
+            window.location.href = data.checkout_url;
+          } else {
+            console.error('Payment creation failed:', response.status, data);
+            showSubmitError("We couldn't start your payment right now. Please check your details and try again.");
+          }
+        });
+      }).catch(function(err){
+        console.error('Payment request error:', err);
+        showSubmitError("We couldn't connect to the payment service. Please check your connection and try again.");
+      });
+    });
+
+    // Clear inline errors as the donor fixes each field
+    nameInput.addEventListener('input', function(){ clearFieldError('donateName'); });
+    emailInput.addEventListener('input', function(){ clearFieldError('donateEmail'); });
+  })();
 
   /* ============================================================
      FOOTER YEAR
