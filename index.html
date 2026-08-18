@@ -1596,8 +1596,8 @@
         <div class="field" id="field-donateCurrency">
           <label for="donateCurrency">Currency</label>
           <select id="donateCurrency" name="currency">
-            <option value="NGN">NGN — Nigerian Naira (₦)</option>
             <option value="USD">USD — US Dollar ($)</option>
+            <option value="NGN">NGN — Nigerian Naira (₦)</option>
             <option value="GBP">GBP — British Pound (£)</option>
             <option value="EUR">EUR — Euro (€)</option>
           </select>
@@ -1612,7 +1612,7 @@
       <div class="field" id="field-donateAmount">
         <label for="donateAmount">Or enter your own amount</label>
         <div class="donate-amount-wrap">
-          <span class="donate-amount-symbol" id="donateAmountSymbol" aria-hidden="true">₦</span>
+          <span class="donate-amount-symbol" id="donateAmountSymbol" aria-hidden="true">$</span>
           <input type="text" inputmode="decimal" id="donateAmount" name="amount" placeholder="0.00">
         </div>
         <span class="field-error" id="err-donateAmount" role="alert"></span>
@@ -1990,7 +1990,7 @@
     var isSubmitting = false;
 
     function currentCurrency(){
-      return CURRENCIES[currencySelect.value] ? currencySelect.value : 'NGN';
+      return CURRENCIES[currencySelect.value] ? currencySelect.value : 'USD';
     }
 
     function formatNumber(n){
