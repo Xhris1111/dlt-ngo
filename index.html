@@ -4,12 +4,71 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>David Life Touching Foundation | Touching Lives, Rippling Change</title>
-<meta name="description" content="David Life Touching Foundation (DLTF) is a mission-driven NGO in Owerri, Imo State, providing healthcare access, education and welfare support to vulnerable communities in Nigeria.">
+<meta id="metaDescription" name="description" content="David Life Touching Foundation (DLTF) is a mission-driven NGO in Owerri, Imo State, providing healthcare access, education and welfare support to vulnerable communities in Nigeria.">
+<meta name="robots" content="index, follow">
+<link id="canonicalLink" rel="canonical" href="https://davidlifetouchingfoundation.com/">
+<meta name="theme-color" content="#0B3D2E">
+<link rel="icon" href="images/dlt-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="images/dlt-logo.png">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidlifetouchingfoundation.com/">
+<meta property="og:site_name" content="David Life Touching Foundation">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="David Life Touching Foundation | Touching Lives, Rippling Change">
+<meta property="og:description" content="A mission-driven NGO in Owerri, Imo State, providing healthcare access, education and welfare support to vulnerable communities in Nigeria.">
+<meta property="og:image" content="https://davidlifetouchingfoundation.com/images/hero-1.jpg">
+<meta property="og:image:alt" content="David Life Touching Foundation community outreach">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="David Life Touching Foundation | Touching Lives, Rippling Change">
+<meta name="twitter:description" content="A mission-driven NGO in Owerri, Imo State, providing healthcare access, education and welfare support to vulnerable communities in Nigeria.">
+<meta name="twitter:image" content="https://davidlifetouchingfoundation.com/images/hero-1.jpg">
+
+<!-- Structured Data: NGO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "David Life Touching Foundation",
+  "alternateName": "DLTF",
+  "url": "https://davidlifetouchingfoundation.com/",
+  "logo": "https://davidlifetouchingfoundation.com/images/dlt-logo.png",
+  "image": "https://davidlifetouchingfoundation.com/images/hero-1.jpg",
+  "description": "David Life Touching Foundation (DLTF) is a mission-driven NGO in Owerri, Imo State, providing healthcare access, education and welfare support to vulnerable communities in Nigeria.",
+  "foundingDate": "2020-06-30",
+  "email": "davidlifetouchingfoundation@gmail.com",
+  "telephone": "+234-913-462-5399",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "No. 72 Christ Church Road",
+    "addressLocality": "Owerri",
+    "addressRegion": "Imo State",
+    "addressCountry": "NG"
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Imo State, Nigeria"
+  },
+  "identifier": "CAC/IT/NO 147769"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "David Life Touching Foundation",
+  "url": "https://davidlifetouchingfoundation.com/"
+}
+</script>
 
 <!-- Google Fonts: Fraunces (display) for warmth & elegance, Inter (body/UI) for clarity -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero-3.jpg" fetchpriority="high">
 
 <style>
   /* ============================================================
@@ -205,11 +264,11 @@
   .hero-grid{ display:grid; grid-template-columns:0.9fr 1.2fr; gap:48px; align-items:center; position:relative; z-index:2; }
   .hero-eyebrow{ color:var(--green-light); }
   .hero-eyebrow::before{ background:var(--gold); }
-  .hero h1{
+  .hero h1, .hero .hero-heading{
     color:var(--white); font-size:clamp(2.3rem, 4.6vw, 3.6rem); font-weight:600;
     letter-spacing:-0.01em; margin-bottom:22px;
   }
-  .hero h1 em{ font-style:italic; color:var(--green-light); font-weight:500; }
+  .hero h1 em, .hero .hero-heading em{ font-style:italic; color:var(--green-light); font-weight:500; }
   .hero p.lead{ font-size:1.12rem; color:rgba(255,255,255,0.8); max-width:520px; margin-bottom:34px; }
   .hero-actions{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:44px; }
   .hero-actions .btn{ position:relative; opacity:0; animation:heroBtnIn .7s var(--ease) .42s forwards; }
@@ -426,7 +485,7 @@
   .page-header .ripple-decor{ right:-100px; top:-100px; width:380px; }
   .page-header .eyebrow{ color:var(--green-light); }
   .page-header .eyebrow::before{ background:var(--gold); }
-  .page-header h1{ color:var(--white); font-size:clamp(2rem, 4vw, 2.9rem); max-width:640px; }
+  .page-header h1, .page-header .page-heading{ color:var(--white); font-size:clamp(2rem, 4vw, 2.9rem); max-width:640px; }
   .page-header p{ color:rgba(255,255,255,0.75); max-width:560px; margin-top:14px; font-size:1.05rem; }
   .breadcrumb{ display:flex; gap:8px; align-items:center; font-size:.82rem; color:rgba(255,255,255,0.6); margin-bottom:18px; }
   .breadcrumb span{ color:var(--green-light); }
@@ -810,7 +869,7 @@
      ============================================================ -->
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="#home" class="brand" data-nav="home" aria-label="David Life Touching Foundation home">
+    <a href="/" class="brand" data-nav="home" aria-label="David Life Touching Foundation home">
       <div class="brand-mark"><img src="images/dlt-logo.png" alt="David Life Touching Foundation logo"></div>
       <div class="brand-text">
         <strong>David Life Touching</strong>
@@ -819,10 +878,10 @@
     </a>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home" data-nav="home" class="active">Home</a></li>
-      <li><a href="#about" data-nav="about">About</a></li>
-      <li><a href="#partnership" data-nav="partnership">Partnership</a></li>
-      <li><a href="#contact" data-nav="contact">Contact</a></li>
+      <li><a href="/" data-nav="home" class="active">Home</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+      <li><a href="/partnership/" data-nav="partnership">Partnership</a></li>
+      <li><a href="/contact/" data-nav="contact">Contact</a></li>
     </ul>
 
     <div class="nav-right">
@@ -854,14 +913,14 @@
       <div class="hero-grid">
         <div>
           <div class="eyebrow hero-eyebrow">Non-Profit Organisation</div>
-          <h1>Every life we touch <em>ripples</em> into a better future</h1>
+          <h1 class="hero-heading">Every life we touch <em>ripples</em> into a better future</h1>
           <p class="lead">David Life Touching Foundation is a mission-driven organisation improving the wellbeing of society — through accessible healthcare, educational opportunity and welfare support for vulnerable communities across Imo State and beyond.</p>
           <div class="hero-actions">
             <a href="#donate" class="btn btn-donate-lg js-open-donate">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
               Donate Now
             </a>
-            <a href="#about" data-nav="about" class="btn btn-outline">Our Story</a>
+            <a href="/about/" data-nav="about" class="btn btn-outline">Our Story</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -945,7 +1004,7 @@
             </li>
           </ul>
           <div style="margin-top:32px;">
-            <a href="#about" data-nav="about" class="btn btn-ghost">Read Our Full Story</a>
+            <a href="/about/" data-nav="about" class="btn btn-ghost">Read Our Full Story</a>
           </div>
         </div>
       </div>
@@ -970,7 +1029,7 @@
           <div class="program-body">
             <h3>Agricultural Empowerment Program</h3>
             <p>Tackling food and income insecurity, poverty and hunger by reaching smallholder and marginalised farmers who lack access to capital, information and infrastructure — while pushing for the policy change that closes the advocacy gap.</p>
-            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="/contact/" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -982,7 +1041,7 @@
           <div class="program-body">
             <h3>Save A Child Orphanage Outreach</h3>
             <p>Regular visits bringing food, supplies, mentorship and warmth to children's homes across Imo State — because every child deserves to feel seen.</p>
-            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="/contact/" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -994,7 +1053,7 @@
           <div class="program-body">
             <h3>Isiala Mbano Secondary School Quiz Competition</h3>
             <p>An annual inter-school academic contest that rewards excellence and sharpens young minds across Isiala Mbano LGA.</p>
-            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="/contact/" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -1006,7 +1065,7 @@
           <div class="program-body">
             <h3>Quiz Competition Emerging Winners</h3>
             <p>Prizes, equipment and recognition for the top-performing students across our quiz competitions — celebrating excellence and inspiring the next cohort.</p>
-            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="/contact/" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -1018,7 +1077,7 @@
           <div class="program-body">
             <h3>DLT Intra-School Quiz Competition</h3>
             <p>A friendly, high-energy academic contest held within partner schools to build confidence and celebrate curiosity.</p>
-            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="/contact/" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -1030,7 +1089,7 @@
           <div class="program-body">
             <h3>DLT Football Tournament</h3>
             <p>A grassroots tournament that keeps young people active, disciplined and hopeful — while scouting raw footballing talent.</p>
-            <a href="#contact" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="/contact/" data-nav="contact" class="program-link">Support this program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
 
@@ -1038,7 +1097,7 @@
           <div>
             <h3 style="color:#fff; margin-bottom:10px;">Want to fund the next outreach?</h3>
             <p style="color:rgba(255,255,255,.78); margin-bottom:18px;">Every donation directly funds one of these six programs.</p>
-            <a href="#contact" data-nav="contact" class="btn btn-outline">Get Involved</a>
+            <a href="/contact/" data-nav="contact" class="btn btn-outline">Get Involved</a>
           </div>
         </div>
 
@@ -1099,7 +1158,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
             Donate Now
           </a>
-          <a href="#partnership" data-nav="partnership" class="btn btn-outline">Become a Partner</a>
+          <a href="/partnership/" data-nav="partnership" class="btn btn-outline">Become a Partner</a>
         </div>
       </div>
     </div>
@@ -1119,7 +1178,7 @@
     <div class="container">
       <div class="breadcrumb">Home <span>/</span> About</div>
       <div class="eyebrow">About The Foundation</div>
-      <h1>Rooted in Owerri. Reaching every corner of Imo State.</h1>
+      <h2 class="page-heading">Rooted in Owerri. Reaching every corner of Imo State.</h2>
       <p>David Life Touching Foundation is a registered non-profit dedicated to improving the wellbeing of society by positively impacting lives through healthcare, education, welfare and agricultural initiatives.</p>
     </div>
   </div>
@@ -1245,7 +1304,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.3-9.3-8.1C.6 9.8 1.6 6 5 4.7c2-.8 4 0 5.2 1.8L12 8.6l1.8-2.1c1.2-1.8 3.2-2.6 5.2-1.8 3.4 1.3 4.4 5.1 2.3 8.2C18.7 16.7 12 21 12 21z"/></svg>
             Donate Now
           </a>
-          <a href="#partnership" data-nav="partnership" class="btn btn-outline">View Partnerships</a>
+          <a href="/partnership/" data-nav="partnership" class="btn btn-outline">View Partnerships</a>
         </div>
       </div>
     </div>
@@ -1265,7 +1324,7 @@
     <div class="container">
       <div class="breadcrumb">Home <span>/</span> Partnership</div>
       <div class="eyebrow">Work With Us</div>
-      <h1>Partnerships multiply impact</h1>
+      <h2 class="page-heading">Partnerships multiply impact</h2>
       <p>We work with individuals, corporations and institutions across three tracks — monetary support, volunteering and sponsorships — to keep our programs running and growing.</p>
     </div>
   </div>
@@ -1351,7 +1410,7 @@
         <span class="upcoming-badge">Coming Soon · 2027</span>
         <h3>Agricultural Empowerment Program launch</h3>
         <p>Our next major initiative takes the fight against food and income insecurity directly to smallholder and marginalised farmers, pairing them with the capital, information and infrastructure they've long been denied. We're inviting partners — funders, agricultural experts and institutions — to help shape and launch this program in 2027.</p>
-        <a href="#contact" data-nav="contact" class="btn btn-outline">Partner With Us on This Launch</a>
+        <a href="/contact/" data-nav="contact" class="btn btn-outline">Partner With Us on This Launch</a>
       </div>
     </div>
   </section>
@@ -1362,7 +1421,7 @@
         <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
         <h3>Let's build a partnership that fits your goals</h3>
         <p>Tell us how you'd like to be involved — monetary, volunteering or sponsorship — and our team will reach out with a tailored plan.</p>
-        <a href="#contact" data-nav="contact" class="btn btn-primary">Start a Partnership</a>
+        <a href="/contact/" data-nav="contact" class="btn btn-primary">Start a Partnership</a>
       </div>
     </div>
   </section>
@@ -1381,7 +1440,7 @@
     <div class="container">
       <div class="breadcrumb">Home <span>/</span> Contact</div>
       <div class="eyebrow">Get In Touch</div>
-      <h1>We'd love to hear from you</h1>
+      <h2 class="page-heading">We'd love to hear from you</h2>
       <p>Whether it's a donation, a partnership enquiry or a question about our programs — reach out any time.</p>
     </div>
   </div>
@@ -1506,10 +1565,10 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="#home" data-nav="home">Home</a></li>
-          <li><a href="#about" data-nav="about">About Us</a></li>
-          <li><a href="#partnership" data-nav="partnership">Partnership</a></li>
-          <li><a href="#contact" data-nav="contact">Contact</a></li>
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/about/" data-nav="about">About Us</a></li>
+          <li><a href="/partnership/" data-nav="partnership">Partnership</a></li>
+          <li><a href="/contact/" data-nav="contact">Contact</a></li>
         </ul>
       </div>
 
@@ -1683,8 +1742,10 @@
     navToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
+  var SITE_ORIGIN = 'https://davidlifetouchingfoundation.com';
+
   function pathForPage(pageName){
-    return '#' + pageName;
+    return pageName === 'home' ? '/' : '/' + pageName + '/';
   }
 
   function showPage(pageName, updateHistory){
@@ -1699,14 +1760,24 @@
       a.classList.toggle('active', a.getAttribute('data-nav') === pageName);
     });
 
-    // Update document title for the active page
+    // Update title, meta description and canonical link for the active page
     var titles = {
       home: 'David Life Touching Foundation | Touching Lives, Rippling Change',
       about: 'About Us | David Life Touching Foundation',
       partnership: 'Partnership | David Life Touching Foundation',
       contact: 'Contact Us | David Life Touching Foundation'
     };
+    var descriptions = {
+      home: 'David Life Touching Foundation (DLTF) is a mission-driven NGO in Owerri, Imo State, providing healthcare access, education and welfare support to vulnerable communities in Nigeria.',
+      about: 'Learn about David Life Touching Foundation (CAC/IT/NO 147769) — our story, mission and the healthcare, education, welfare and agricultural programs we run across Imo State, Nigeria.',
+      partnership: 'Partner with David Life Touching Foundation. Discover how corporates, donors and fellow NGOs collaborate with us to expand healthcare, education and welfare support in Imo State.',
+      contact: 'Get in touch with David Life Touching Foundation in Owerri, Imo State. Find our office address, phone numbers, email and how to reach our team.'
+    };
     document.title = titles[pageName] || titles.home;
+    var metaDesc = document.getElementById('metaDescription');
+    if (metaDesc) metaDesc.setAttribute('content', descriptions[pageName] || descriptions.home);
+    var canonical = document.getElementById('canonicalLink');
+    if (canonical) canonical.setAttribute('href', SITE_ORIGIN + pathForPage(pageName));
 
     // Attempt to update the URL — wrapped safely for local/preview environments
     if (updateHistory){
