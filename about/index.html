@@ -1765,7 +1765,11 @@
     if (validPages.indexOf(pageName) === -1) pageName = 'home';
 
     pages.forEach(function(sec){
-      sec.classList.toggle('is-visible', sec.getAttribute('data-page') === pageName);
+      var isTarget = sec.getAttribute('data-page') === pageName;
+      sec.classList.toggle('is-visible', isTarget);
+      if (isTarget){
+        sec.querySelectorAll('img[loading="lazy"]').forEach(function(img){ img.loading = 'eager'; });
+      }
     });
 
     // Highlight active nav link (only within the main nav list, not footer/CTAs)
